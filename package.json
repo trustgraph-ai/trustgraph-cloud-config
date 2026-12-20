@@ -1,6 +1,6 @@
 {
   "name": "@trustgraph/cloud-config",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TrustGraph cloud deployment configuration generator",
   "type": "module",
   "main": "cli.mjs",

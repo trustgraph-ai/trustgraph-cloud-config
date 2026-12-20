@@ -255,19 +255,27 @@ const main = async () => {
 
     const buffer = Buffer.from(await response.arrayBuffer());
 
-    // API returns a ZIP — extract resources.yaml
-    const tmpDir = mkdtempSync(join(tmpdir(), 'tg-cloud-config-'));
-    try {
-      const zipPath = join(tmpDir, 'deploy.zip');
-      writeFileSync(zipPath, buffer);
-      execSync(`unzip -o -q "${zipPath}" -d "${tmpDir}"`);
-      const extracted = readFileSync(join(tmpDir, 'resources.yaml'), 'utf-8');
-      writeFileSync(args.output, extracted);
-    } finally {
-      rmSync(tmpDir, { recursive: true, force: true });
+    const outputFile = args.output === 'resources.yaml' && profile.output
+      ? profile.output : args.output;
+
+    if (profile.output) {
+      // Compose platform — save the zip directly
+      writeFileSync(outputFile, buffer);
+    } else {
+      // K8s platform — extract resources.yaml from the zip
+      const tmpDir = mkdtempSync(join(tmpdir(), 'tg-cloud-config-'));
+      try {
+        const zipPath = join(tmpDir, 'deploy.zip');
+        writeFileSync(zipPath, buffer);
+        execSync(`unzip -o -q "${zipPath}" -d "${tmpDir}"`);
+        const extracted = readFileSync(join(tmpDir, 'resources.yaml'), 'utf-8');
+        writeFileSync(outputFile, extracted);
+      } finally {
+        rmSync(tmpDir, { recursive: true, force: true });
+      }
     }
 
-    console.log(`Written to ${args.output}`);
+    console.log(`Written to ${outputFile}`);
   } catch (err) {
     console.error(`Generation failed: ${err.message}`);
     process.exit(1);

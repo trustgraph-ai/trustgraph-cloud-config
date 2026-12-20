@@ -1,8 +1,8 @@
 # @trustgraph/cloud-config
 
 Configuration generator for TrustGraph cloud deployments. Generates
-Kubernetes resource definitions for supported cloud platforms by
-communicating with the TrustGraph configuration API.
+deployment configurations for supported cloud platforms by communicating
+with the TrustGraph configuration API.
 
 ## Usage
 
@@ -19,7 +19,8 @@ npx @trustgraph/cloud-config --platform <id>
 | `eks` | Amazon Elastic Kubernetes Service   |
 | `scw` | Scaleway Kubernetes                 |
 | `ovh` | OVHCloud Kubernetes                 |
-| `ali` | Alibaba Cloud Kubernetes (ACK)      |
+| `ali`    | Alibaba Cloud Kubernetes (ACK)      |
+| `aws-ec2`| AWS EC2 (Podman Compose)            |
 
 ## Options
 
@@ -29,7 +30,7 @@ npx @trustgraph/cloud-config --platform <id>
 | `-v, --version`    | Template version (e.g. 2.11)             |
 | `--latest-stable`  | Use the latest stable version (default)  |
 | `--latest`         | Use the latest version (may be unstable) |
-| `-o, --output`     | Output file (default: `resources.yaml`)  |
+| `-o, --output`     | Output file (default: `resources.yaml`, or `deploy.zip` for compose platforms) |
 | `-a, --api`        | API base URL                             |
 | `-h, --help`       | Show help                                |
 
