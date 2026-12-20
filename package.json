@@ -5,7 +5,7 @@
   "type": "module",
   "main": "cli.mjs",
   "bin": {
-    "trustgraph-cloud-config": "./cli.mjs"
+    "trustgraph-cloud-config": "cli.mjs"
   },
   "files": [
     "cli.mjs",
@@ -30,6 +30,6 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/trustgraph-ai/trustgraph-cloud-config"
+    "url": "git+https://github.com/trustgraph-ai/trustgraph-cloud-config.git"
   }
 }
