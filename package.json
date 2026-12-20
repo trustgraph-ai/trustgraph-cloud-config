@@ -1,0 +1,35 @@
+{
+  "name": "@trustgraph/cloud-config",
+  "version": "0.1.0",
+  "description": "TrustGraph cloud deployment configuration generator",
+  "type": "module",
+  "main": "cli.mjs",
+  "bin": {
+    "trustgraph-cloud-config": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "profiles"
+  ],
+  "scripts": {
+    "start": "node cli.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "jsonata": "^2.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "trustgraph",
+    "cloud",
+    "kubernetes",
+    "configuration"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trustgraph-ai/trustgraph-cloud-config"
+  }
+}

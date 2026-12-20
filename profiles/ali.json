@@ -1,0 +1,57 @@
+{
+  "label": "Alibaba Cloud Kubernetes (ACK)",
+  "platform": "ali",
+  "model": "openai",
+  "templateCustomizations": {
+    "openai": {
+      "max-output-tokens": 4096,
+      "models": {
+        "type": "string",
+        "description": "LLM model to use",
+        "default": "qwen-turbo",
+        "enum": [
+          {
+            "id": "qwen-plus",
+            "description": "Qwen Plus"
+          },
+          {
+            "id": "qwen-turbo",
+            "description": "Qwen Turbo"
+          },
+          {
+            "id": "qwen-max",
+            "description": "Qwen Max"
+          }
+        ],
+        "required": true
+      }
+    }
+  },
+  "overrides": {
+    "cassandra-heap": "500M",
+    "cassandra-memory-limit": "2000M",
+    "cassandra-memory-reservation": "2000M",
+    "pulsar-bookie-memory-limit": "2048M",
+    "pulsar-bookie-memory-reservation": "2048M",
+    "pulsar-bookie-heap": "512m",
+    "pulsar-bookie-direct-memory": "512m",
+    "pulsar-broker-memory-limit": "1500M",
+    "pulsar-broker-memory-reservation": "1500M",
+    "pulsar-broker-heap": "512m",
+    "pulsar-broker-direct-memory": "512m",
+    "api-gateway-memory-limit": "768M",
+    "api-gateway-memory-reservation": "768M",
+    "control-memory-limit": "1024M",
+    "control-memory-reservation": "1024M",
+    "document-decoder-memory-limit": "1500M",
+    "document-decoder-memory-reservation": "1500M",
+    "embeddings-memory-limit": "1500M",
+    "embeddings-memory-reservation": "1500M",
+    "prometheus-cpu-limit": "0.5",
+    "prometheus-cpu-reservation": "0.1",
+    "prometheus-memory-limit": "512M",
+    "prometheus-memory-reservation": "512M",
+    "grafana-memory-limit": "512M",
+    "grafana-memory-reservation": "512M"
+  }
+}
